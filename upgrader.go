@@ -178,7 +178,10 @@ func (u *Upgrader) HasParent() bool {
 	return u.parent != nil
 }
 
-// Upgrade triggers an upgrade.
+// Upgrade starts a replacement process and waits for it to signal readiness.
+// It returns an error if an upgrade cannot start, or if the replacement
+// exits or times out before it is ready. After a successful upgrade, the
+// current process should use Exit to coordinate shutdown.
 func (u *Upgrader) Upgrade() error {
 	response := make(chan error, 1)
 	select {
