@@ -59,6 +59,13 @@ ExecReload=/bin/kill -HUP $MAINPID
 PIDFile=/path/to/pid-file
 ```
 
+With this unit, `systemctl reload` sends `SIGHUP` to the running process. The
+upgrade inherits that process's environment, so edits to an `EnvironmentFile=`
+do not reach the replacement process through this reload. The same holds after
+`systemctl daemon-reload`. To apply those edits, restart the service or have
+the application read its configuration file during startup, including when
+tableflip starts a replacement.
+
 See the [documentation](https://godoc.org/github.com/cloudflare/tableflip) as well.
 
 The logs of a process using `tableflip` may go missing due to a [bug in journald](https://github.com/systemd/systemd/issues/13708),
